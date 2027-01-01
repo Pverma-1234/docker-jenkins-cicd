@@ -11,7 +11,7 @@ pipeline{
         stage('Build Image'){
             steps{
                 echo 'Building Docker image'
-                sh 'docker build -t jenkins-cicd:${BUILD_NUMBER}.'
+                sh 'docker build -t jenkins-cicd:${BUILD_NUMBER} .'
             }
         }
         stage('Deploy Container'){
@@ -24,7 +24,7 @@ pipeline{
                     docker run -d \
                     --name jenkins-demo \
                     -p 8084:80 \
-                    jenkins-cicd:${BUILD_NUMBER}.
+                    jenkins-cicd:${BUILD_NUMBER} .
 
                     '''
             }
